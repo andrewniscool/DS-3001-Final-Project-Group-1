@@ -1,0 +1,27 @@
+{
+  "month": "2025-10",
+  "source": "data/processed/clean_trips_2025-10.parquet",
+  "source_sha256": "7ad7d44db320041182d9f369b831820a0dce51086fd365721d231e7707e0ae90",
+  "raw_source_sha256": "5610c7bcbe2aadd14761858eb7b94d3b01a2ee03d299c05f3575f72357f5b81a",
+  "raw_source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2025-10.parquet",
+  "output": "data/processed/hourly_demand_2025-10.parquet",
+  "zones": 262,
+  "hours": 744,
+  "rows": 194928,
+  "total_pickups": 21307867,
+  "uber_pickups": 15469580,
+  "lyft_pickups": 5838287,
+  "zero_pickup_zone_hours": 7538,
+  "zero_filled_zone_hours": 7538,
+  "citywide_missing_hours": 0,
+  "output_bytes": 674975,
+  "validation_passed": true,
+  "time_policy": "Source wall-clock values assumed America/New_York; UTC weather key derived; March/November blocked.",
+  "zero_policy": "Unobserved zone-hours filled with zero assuming complete reporting; citywide hourly coverage checked, provider/zone completeness not guaranteed.",
+  "target": "Recorded Uber + Lyft pickups, not requests.",
+  "versions": {
+    "duckdb": "2.0.0",
+    "pandas": "3.1.0",
+    "pyarrow": "26.0.0"
+  }
+}

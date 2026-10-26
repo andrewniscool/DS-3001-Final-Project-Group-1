@@ -1,0 +1,22 @@
+{
+  "year": 2025,
+  "months": [
+    "2025-01",
+    "2025-04",
+    "2025-07",
+    "2025-10"
+  ],
+  "months_available": 4,
+  "complete_year": false,
+  "files": [
+    "hourly_demand_2025-01.parquet",
+    "hourly_demand_2025-04.parquet",
+    "hourly_demand_2025-07.parquet",
+    "hourly_demand_2025-10.parquet"
+  ],
+  "rows": 773424,
+  "zones": 262,
+  "observed_hours": 2952,
+  "total_pickups": 81117975,
+  "averaging": "Observed hours weighted equally, including zero-pickup zone-hours; missing months excluded."
+}

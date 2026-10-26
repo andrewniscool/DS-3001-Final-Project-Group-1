@@ -1,0 +1,134 @@
+{
+  "year": 2025,
+  "station": "JFK",
+  "station_id": "USW00094789",
+  "raw_file": "data/weather_raw/JFK_airport_weather.csv",
+  "source_sha256": "19a460d1fbc44a80f3953dc705504e19405d0f3c5e197378db6f5ba0d6b21968",
+  "source_url": "https://www.ncei.noaa.gov/oa/local-climatological-data/index.html#v2/access/2025/LCD_USW00094789_2025.csv",
+  "format_documentation": "https://www.ncei.noaa.gov/oa/local-climatological-data/v2/doc/lcdv2_DOCUMENTATION.pdf",
+  "raw_rows": 12977,
+  "first_observation_utc": "2025-01-01 05:51:00+00:00",
+  "last_observation_utc": "2026-01-01 04:51:00+00:00",
+  "monthly_coverage": [
+    {
+      "month_local": "2025-01",
+      "hours": 744,
+      "reported_hours": 741,
+      "complete_hours": 627
+    },
+    {
+      "month_local": "2025-02",
+      "hours": 672,
+      "reported_hours": 672,
+      "complete_hours": 672
+    },
+    {
+      "month_local": "2025-03",
+      "hours": 743,
+      "reported_hours": 743,
+      "complete_hours": 743
+    },
+    {
+      "month_local": "2025-04",
+      "hours": 720,
+      "reported_hours": 720,
+      "complete_hours": 720
+    },
+    {
+      "month_local": "2025-05",
+      "hours": 744,
+      "reported_hours": 744,
+      "complete_hours": 744
+    },
+    {
+      "month_local": "2025-06",
+      "hours": 720,
+      "reported_hours": 720,
+      "complete_hours": 720
+    },
+    {
+      "month_local": "2025-07",
+      "hours": 744,
+      "reported_hours": 744,
+      "complete_hours": 742
+    },
+    {
+      "month_local": "2025-08",
+      "hours": 744,
+      "reported_hours": 691,
+      "complete_hours": 613
+    },
+    {
+      "month_local": "2025-09",
+      "hours": 720,
+      "reported_hours": 669,
+      "complete_hours": 86
+    },
+    {
+      "month_local": "2025-10",
+      "hours": 744,
+      "reported_hours": 739,
+      "complete_hours": 98
+    },
+    {
+      "month_local": "2025-11",
+      "hours": 721,
+      "reported_hours": 718,
+      "complete_hours": 95
+    },
+    {
+      "month_local": "2025-12",
+      "hours": 744,
+      "reported_hours": 744,
+      "complete_hours": 112
+    }
+  ],
+  "joins": [
+    {
+      "month": "2025-01",
+      "demand_rows": 194928,
+      "hours": 744,
+      "reported_weather_hours": 741,
+      "complete_weather_hours": 627,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_JFK_2025-01.parquet"
+    },
+    {
+      "month": "2025-04",
+      "demand_rows": 188640,
+      "hours": 720,
+      "reported_weather_hours": 720,
+      "complete_weather_hours": 720,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_JFK_2025-04.parquet"
+    },
+    {
+      "month": "2025-07",
+      "demand_rows": 194928,
+      "hours": 744,
+      "reported_weather_hours": 744,
+      "complete_weather_hours": 742,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_JFK_2025-07.parquet"
+    },
+    {
+      "month": "2025-10",
+      "demand_rows": 194928,
+      "hours": 744,
+      "reported_weather_hours": 739,
+      "complete_weather_hours": 98,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_JFK_2025-10.parquet"
+    }
+  ],
+  "format": "LCDv2 SI/metric station-year CSV",
+  "policies": [
+    "FM-15 reports only, latest per UTC hour",
+    "UTC recovered from explicit METAR day/hour/minute; adjacent month selection checked against local label",
+    "Temperature Celsius, precipitation mm; only plain numeric values retained",
+    "Trace precipitation encoded 0 with a separate trace flag; missing remains missing",
+    "Preceding-60-minute precipitation proxy, not exact calendar-hour total",
+    "Single station, retrospective observed-weather features; no interpolation"
+  ],
+  "validation_passed": true
+}

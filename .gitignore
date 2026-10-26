@@ -1,0 +1,14 @@
+data/raw/*
+data/weather_raw/
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/processed/hourly_demand_*.parquet
+!data/processed/weather_hourly_*.parquet
+!data/processed/demand_weather_*.parquet
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Local operating-system metadata
+.DS_Store
