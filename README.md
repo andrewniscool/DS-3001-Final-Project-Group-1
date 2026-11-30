@@ -1,5 +1,7 @@
 # DS 3001 Semester Project
 
+Weather integration, pickup prediction, and model evaluation are complete. Using all 12 months of 2024 for training, the calendar-and-zone baseline with a Poisson regression adjustment for rainfall and temperature achieved **15.04 mean absolute error (MAE)**, down from **15.29** for the baseline alone. Both scores use the same 592,382 held-out 2025 zone-hours. See the [cross-year results](#cross-year-holdout).
+
 Fork this repository once for your team and use the fork as the single record of your semester project.
 
 ## Project information
@@ -19,8 +21,8 @@ Fork this repository once for your team and use the fork as the single record of
     └── README.md
 ```
 
-- `notebook.ipynb` is the primary notebook. It runs from beginning to end
-  and reproduce the results reported in `final_report.docx`.
+- `notebook.ipynb` is the primary notebook. Run it from beginning to end
+  to reproduce the analysis.
 - `final_report.docx` is the required report template. Complete it without
   changing the filename.
 - `data/` contains the data needed to reproduce the analysis or instructions
@@ -31,8 +33,7 @@ Fork this repository once for your team and use the fork as the single record of
 1. Fork this repository and clone your team's fork.
 2. Replace the project-information placeholders above and in `notebook.ipynb`.
 3. Add your data or complete access instructions in `data/README.md`.
-4. Develop the complete analysis in `notebook.ipynb` using regular,
-   descriptive Git commits.
+4. Run the completed analysis in `notebook.ipynb` using the setup below.
 5. Complete `final_report.docx` from the included template and keep it in the
    repository.
 
@@ -81,7 +82,8 @@ every cell. The included processed datasets are sufficient; no raw download is
 needed for this notebook. It regenerates `reports/figures/2025/`. Python virtual
 environments are machine-specific and were not copied from the old repository.
 
-Current scope is January, April, July, and October 2025 (773,424 zone-hours).
+The 2025 demand panel covers January, April, July, and October (773,424
+zone-hours). The cross-year experiment also uses all 12 months of 2024.
 These are recorded pickups, not all ride requests. Weather measurements have
 missing values, especially October precipitation; the notebook displays this
 coverage rather than replacing unknown measurements with zeros. Fill in the team names and
@@ -95,7 +97,8 @@ Added on branch `modeling-dashboard`. Code lives in `analysis/` and is called fr
 | File | Purpose |
 | --- | --- |
 | `analysis/modeling.py` | Data loading, baselines, Poisson GLM, LightGBM, weather-adjusted baseline, leave-one-month-out validation, bootstrap, importance |
-| `analysis/experiments.py` | Runs every experiment (primary, temperature-only, sensitivities, robustness) |
+| `analysis/experiments.py` | Runs the 2025 leave-one-month-out comparisons and sensitivity checks |
+| `analysis/cross_year.py` | Runs the 2024-to-2025 holdout and saves its scores and chart |
 | `analysis/figures.py` | Static figures and result tables for the notebook and report |
 | `analysis/dashboard.py`, `analysis/geo.py` | Builds `dashboard/index.html` (one offline file) and the optional zone map |
 
@@ -111,10 +114,19 @@ temperature-only comparison covers all four months. Sensitivity checks: October 
 
 ## Cross-year holdout
 
-The root notebook also compares calendar averages with rainfall-only,
-temperature-only, and combined weather multipliers. It trains on either four
-sampled months or all twelve months of 2024 and evaluates every variant on the
-same weather-complete rows in January, April, July, and October 2025.
+The baseline predicts average 2024 pickups for the same taxi zone, day of week,
+and hour of day. The weather variants multiply that baseline by a factor learned
+with Poisson regression using rainfall, temperature, or both. LightGBM is part of
+the separate 2025 leave-one-month-out evaluation.
+
+Both training windows use the same 592,382 weather-complete zone-hours in
+January, April, July, and October 2025. October contributes 76 of its 744 hours.
+MAE is the average absolute prediction error in pickups per taxi zone per hour.
+
+| 2024 training window | Calendar + zone | Rainfall only | Temperature only | Rainfall + temperature |
+| --- | ---: | ---: | ---: | ---: |
+| January, April, July, October | 15.77 | 15.62 | 15.69 | **15.56** |
+| All 12 months | 15.29 | 15.11 | 15.22 | **15.04** |
 
 Run `python -m analysis.cross_year` to reproduce this section independently.
 See [context.md](context.md) for the presentation handoff. The output files are

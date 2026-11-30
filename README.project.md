@@ -1,6 +1,6 @@
 # NYC rideshare demand — UVA DS 3001
 
-Predict recorded Uber/Lyft pickups per NYC taxi zone and hour. These records measure pickups, not all ride requests. Current stage: validated hourly demand is available for January, April, July, and October 2025. Weather integration and modeling are next.
+This project predicts recorded Uber and Lyft pickups per NYC taxi zone and hour. The weather joins and pickup prediction experiments are complete. In the [cross-year holdout](README.md#cross-year-holdout), the model trained on all 12 months of 2024 combined the calendar-and-zone baseline with a Poisson regression adjustment for rainfall and temperature. It reduced mean absolute error on the 2025 holdout from **15.29 to 15.04 pickups per zone-hour**. See the [analysis notebook](notebook.ipynb) and [saved scores](results/cross_year_weather_variants.json). The sections below document the data pipeline and weather joins.
 
 ## Setup in VS Code
 
@@ -61,11 +61,11 @@ Do not use contemporaneous company counts to predict the combined target: they s
 
 The notebook checks citywide hourly coverage, creates every valid zone-hour, and fills unobserved counts with zero assuming complete source reporting. This cannot establish full reporting by each provider/zone. It verifies unique keys, no nulls, nonnegative counts, exact overall/provider totals, and a Parquet round trip.
 
-Source timestamps are explicitly assumed to represent NYC local time, then converted to UTC. January has no DST transition. March and November are deliberately blocked pending a documented DST policy: timezone-naive timestamps cannot distinguish the two occurrences of the fall-back hour. Do not run all 12 months blindly.
+Source timestamps are interpreted as NYC local time and converted to UTC. The current pipeline excludes nonexistent spring-forward and ambiguous fall-back wall-clock hours and tracks the excluded pickups in the monthly reports.
 
-## Weather handoff
+## Weather join keys
 
-Convert weather timestamps to timezone-aware UTC and join on `hour_start_utc`. For citywide weather, require one weather row per hour and a many-to-one join; verify no missing weather matches. Zone-specific weather also requires the zone key. January 1, 00:00 NYC corresponds to January 1, 05:00 UTC. No weather is attached yet.
+The pipeline converts weather timestamps to timezone-aware UTC and joins citywide weather on `hour_start_utc` using at most one weather row per hour. The monthly reports record missing matches and measurements. January 1, 00:00 NYC corresponds to January 1, 05:00 UTC.
 
 Historical observed weather supports retrospective analysis. Future operational predictions require weather forecasts available at prediction time.
 
@@ -92,7 +92,7 @@ After the monthly hourly report passes and the final file plus reports are safel
 | 2025-07 | 194,928 | 19,652,079 | 664,287 |
 | 2025-10 | 194,928 | 21,307,867 | 674,975 |
 
-All four files use the same schema and have no overlapping zone-hour keys. Total: 773,424 rows. Each month passed saved-file validation and citywide hourly coverage checks; zero filling still assumes complete reporting. Individual reports retain source hashes and exclusion counts. Weather has not yet been joined.
+All four files use the same schema and have no overlapping zone-hour keys. Total: 773,424 rows. Each month passed saved-file validation and citywide hourly coverage checks; zero filling still assumes complete reporting. Individual reports retain source hashes and exclusion counts.
 
 ## Generate shareable demand plots
 
@@ -104,13 +104,13 @@ Outputs are in [reports/figures/2025](reports/figures/2025/README.md): three PNG
 
 ![Average citywide pickups by hour](reports/figures/2025/pickups_by_hour.png)
 
-Hourly and weekday plots show mean citywide pickups per observed hour. Zone rankings show mean pickups per zone-hour including zeros. Observed hours are weighted equally. All plots inherit the pipeline's reporting and time assumptions. Full-year raw processing still requires resolving March/November DST handling.
+Hourly and weekday plots show mean citywide pickups per observed hour. Zone rankings show mean pickups per zone-hour including zeros. Observed hours are weighted equally. All plots inherit the pipeline's reporting and time assumptions. Full-year processing follows the daylight-saving policy above.
 
 ## Weather: LCDv2 notebook and monthly joins
 
 Run `notebooks/05_weather.ipynb` with `.venv`. Choose `STATION = "JFK"` (current default) or `"LGA"`. JFK input is `data/weather_raw/JFK_airport_weather.csv`; LaGuardia input: `data/weather_raw/LCD_USW00014732_2025.csv` (ignored by Git). It contains 13,208 LaGuardia records spanning January 1 through December 31, 2025. The notebook replaces the earlier ISD pipeline and regenerates its derived outputs.
 
-Outputs are `data/processed/weather_hourly_2025.parquet`, monthly `demand_weather_2025-MM.parquet` joins for available demand, and `reports/weather_2025.json`. Trip-only files are unchanged. Run the notebook from top to bottom; no raw observations are deleted.
+New runs write station-tagged outputs such as `data/processed/weather_hourly_LGA_2025.parquet`, monthly `demand_weather_LGA_2025-MM.parquet` joins, and `reports/weather_LGA_2025.json`. The primary analysis uses the committed 2025 LaGuardia outputs with legacy filenames such as `demand_weather_2025-MM.parquet`.
 
 | Demand month | Hours | Routine weather hours | Hours with temperature and precipitation |
 | --- | ---: | ---: | ---: |
@@ -119,9 +119,9 @@ Outputs are `data/processed/weather_hourly_2025.parquet`, monthly `demand_weathe
 | July | 744 | 744 | 721 |
 | October | 744 | 738 | 76 |
 
-Full calendar coverage does not mean complete measurements. Precipitation becomes sparse after August; October is not ready for a complete precipitation-based comparison. Do not convert blanks to zeros. Use temperature-only analysis or resolve precipitation coverage before a broader weather experiment. Models with/without weather must be evaluated on the same rows; complete-case October rows may be highly unrepresentative.
+LaGuardia precipitation becomes sparse after August. The cross-year experiment scores every variant on the same rows with both measurements available. October contributes 76 of 744 hours, so its score describes that observed subset. Missing measurements remain unknown.
 
-The notebook uses latest routine FM-15 reports per actual UTC hour. Explicit METAR UTC day/time in `REM` resolves inconsistent/duplicated CSV local labels; adjacent months are tested against the local date and differences over two hours fail. This handles repeated weather hours without changing the unresolved TLC March/November policy.
+The notebook uses latest routine FM-15 reports per actual UTC hour. Explicit METAR UTC day/time in `REM` resolves inconsistent/duplicated CSV local labels; adjacent months are tested against the local date and differences over two hours fail. This handles repeated weather hours. The trip pipeline excludes ambiguous local hours before the join.
 
 Columns added to demand: `observed_at_utc`, `temperature_c`, `precip_previous_60min_mm`, nullable `precip_trace`, `weather_available`, `weather_complete`. LCDv2 bulk values are already degrees Celsius and millimeters. Numeric-only parsing conservatively rejects flagged text. `T` is represented as 0 mm with a trace indicator. Precipitation is a preceding-60-minute observation proxy, not an exact calendar-hour total. Nothing is interpolated, and blank precipitation stays unknown.
 
@@ -144,4 +144,4 @@ JFK input `JFK_airport_weather.csv` is LCDv2 station USW00094789, with 12,977 re
 | July | 742 / 744 | 721 / 744 |
 | October | 98 / 744 | 76 / 744 |
 
-JFK does not resolve the October precipitation gap and has worse January coverage. Keep missing values unknown. For the first precipitation experiment, January/April LaGuardia are the simplest complete inputs. The source does not establish why later precipitation fields are sparse; do not attribute it to a particular failure without evidence.
+JFK also has sparse October precipitation coverage and has fewer complete January hours than LaGuardia. The [primary notebook](notebook.ipynb) uses JFK in a sensitivity check. The source data establishes the coverage gap, and its cause is unknown.

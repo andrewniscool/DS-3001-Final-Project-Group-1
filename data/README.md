@@ -77,8 +77,9 @@ provenance records, not paths required by the notebooks.
    `"JFK"` in `notebooks/05_weather.ipynb` and restart/run all cells for each
    station. New LGA outputs carry the explicit `LGA` tag noted above; the
    committed legacy LGA files remain available to the primary notebook.
-5. Restart/run `notebook.ipynb` to reproduce descriptive figures and check the
-   committed demand/weather data. Notebook 04 also reproduces the demand plots.
+5. Restart/run `notebook.ipynb` to reproduce the descriptive figures and model
+   results using the committed demand and weather data. Notebook 04 also
+   reproduces the demand plots.
 
 The class template requires access instructions when data cannot be included.
 Raw TLC files are not present locally and must be downloaded to rebuild from
@@ -91,17 +92,18 @@ be rebuilt. The `.venv` directory is not migrated.
 
 Pickups measure recorded Uber/Lyft activity, not all ride requests. Source
 trip timestamps are assumed to be NYC local wall-clock time before UTC
-conversion. March/November demand processing is blocked pending a documented
-DST policy. Missing zone-hour counts are filled with zero only under the
+conversion. The hourly demand pipeline excludes nonexistent spring-forward
+hours and ambiguous fall-back hours. Missing zone-hour counts are filled with zero only under the
 original complete-reporting assumption; this does not establish provider/zone
 reporting completeness. Unprocessed months are excluded, not zero-filled.
 
 Weather is one airport's observed weather for all zones. Numeric-only parsing
 keeps missing measurements unknown; trace precipitation is zero with a separate
-trace flag. Precipitation represents a preceding-60-minute proxy. October's
-precipitation gaps require further work before modeling. Compare weather and
-non-weather models on the same rows, use chronological splits, and exclude
-contemporaneous company counts that sum to the target.
+trace flag. Precipitation represents a preceding-60-minute proxy. In the completed
+[cross-year holdout](../README.md#cross-year-holdout), every model is scored on the
+same zone-hours with both weather measurements available, including 76 of 744
+October hours. The [saved scores](../results/cross_year_weather_variants.json)
+include the coverage by month.
 
 ### Cross-year training data
 
