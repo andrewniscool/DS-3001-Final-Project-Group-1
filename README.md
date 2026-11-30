@@ -53,9 +53,10 @@ repository was left intact. Its full working notes are preserved in
 
 - Start with [notebook.ipynb](notebook.ipynb). It keeps the class template's
   sections and runs the existing descriptive analysis on the included processed
-  data. It also checks and summarizes the saved LGA/JFK weather joins.
-- [final_report.docx](final_report.docx) is the original, unchanged class report
-  template. The report, modeling, and evaluation still need to be completed.
+  data, checks the saved LGA/JFK weather joins, **builds and evaluates the
+  models**, and writes the dashboard.
+- [final_report.docx](final_report.docx) is the class report template, now filled in with
+  the notebook's results. Review every section, add team names, and confirm it fits the page limit.
 - [data/README.md](data/README.md) documents included data, source URLs, and
   rebuild steps. Large trip intermediates and raw weather CSVs were copied
   locally but remain ignored by Git.
@@ -83,7 +84,27 @@ environments are machine-specific and were not copied from the old repository.
 Current scope is January, April, July, and October 2025 (773,424 zone-hours).
 These are recorded pickups, not all ride requests. Weather measurements have
 missing values, especially October precipitation; the notebook displays this
-coverage rather than replacing unknown measurements with zeros. Modeling and
-evaluation sections remain explicitly unfinished, and the notebook does not
-claim final model results. Fill in the team names and review the AI disclosure
-before submission.
+coverage rather than replacing unknown measurements with zeros. Fill in the team names and
+review the AI disclosure before submission.
+
+
+## Modeling, evaluation and dashboard
+
+Added on branch `modeling-dashboard`. Code lives in `analysis/` and is called from `notebook.ipynb`:
+
+| File | Purpose |
+| --- | --- |
+| `analysis/modeling.py` | Data loading, baselines, Poisson GLM, LightGBM, weather-adjusted baseline, leave-one-month-out validation, bootstrap, importance |
+| `analysis/experiments.py` | Runs every experiment (primary, temperature-only, sensitivities, robustness) |
+| `analysis/figures.py` | Static figures and result tables for the notebook and report |
+| `analysis/dashboard.py`, `analysis/geo.py` | Builds `dashboard/index.html` (one offline file) and the optional zone map |
+
+**Run:** install `requirements.txt`, open `notebook.ipynb`, restart the kernel and run all cells (about 30 minutes; set
+`FAST = True` in the modeling cell to skip robustness checks). Outputs: `results/metrics.json`, figures in
+`reports/figures/2025/`, and `dashboard/index.html` (open it in a browser). The zone map downloads the TLC zone
+shapefile once (needs internet) and caches `data/reference/taxi_zones.geojson`.
+
+**Evaluation design.** Leave-one-month-out: each month is held out in turn, models train on the other months, hyper-parameters are tuned
+on an inner training month, and 95% intervals come from a day-block bootstrap. The **primary** comparison uses hours with complete
+weather (January, April, July held out) because October precipitation is mostly blank and is never filled with zeros; a **secondary**
+temperature-only comparison covers all four months. Sensitivity checks: October blanks treated as dry, and JFK instead of LaGuardia weather.
