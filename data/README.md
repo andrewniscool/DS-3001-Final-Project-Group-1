@@ -102,3 +102,19 @@ trace flag. Precipitation represents a preceding-60-minute proxy. October's
 precipitation gaps require further work before modeling. Compare weather and
 non-weather models on the same rows, use chronological splits, and exclude
 contemporaneous company counts that sum to the target.
+
+### Cross-year training data
+
+The 2024 hourly demand files are `processed/hourly_demand_2024-MM.parquet` and
+the LaGuardia joins are `processed/demand_weather_LGA_2024-MM.parquet`. All
+twelve months are included. The existing untagged 2025 weather joins are the
+LaGuardia test inputs.
+
+To rebuild, download the 2024 TLC files using the same source URL pattern
+above, place them in `data/raw/`, and run `python scripts/prepare_demand.py
+2024-MM` for each month. The hourly pipeline excludes nonexistent spring
+wall-clock hours and ambiguous fall-back hours, accounting for excluded
+pickups in each monthly report. Download the
+[2024 LaGuardia LCDv2 CSV](https://www.ncei.noaa.gov/oa/local-climatological-data/v2/access/2024/LCD_USW00014732_2024.csv)
+into `data/weather_raw/` and run `notebooks/05_weather.ipynb` with
+`YEAR = 2024` and `STATION = "LGA"`.

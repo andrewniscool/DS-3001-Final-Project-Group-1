@@ -1,0 +1,206 @@
+{
+  "year": 2024,
+  "station": "LGA",
+  "station_id": "USW00014732",
+  "raw_file": "data/weather_raw/LCD_USW00014732_2024.csv",
+  "source_sha256": "2d0566d47190badfa599755e6a6e789aee6b18629409f07dfb59429e93248c72",
+  "source_url": "https://www.ncei.noaa.gov/oa/local-climatological-data/index.html#v2/access/2024/LCD_USW00014732_2024.csv",
+  "format_documentation": "https://www.ncei.noaa.gov/oa/local-climatological-data/v2/doc/lcdv2_DOCUMENTATION.pdf",
+  "raw_rows": 13525,
+  "first_observation_utc": "2024-01-01 05:51:00+00:00",
+  "last_observation_utc": "2025-01-01 04:51:00+00:00",
+  "monthly_coverage": [
+    {
+      "month_local": "2024-01",
+      "hours": 744,
+      "reported_hours": 744,
+      "complete_hours": 744
+    },
+    {
+      "month_local": "2024-02",
+      "hours": 696,
+      "reported_hours": 696,
+      "complete_hours": 695
+    },
+    {
+      "month_local": "2024-03",
+      "hours": 743,
+      "reported_hours": 743,
+      "complete_hours": 743
+    },
+    {
+      "month_local": "2024-04",
+      "hours": 720,
+      "reported_hours": 720,
+      "complete_hours": 704
+    },
+    {
+      "month_local": "2024-05",
+      "hours": 744,
+      "reported_hours": 744,
+      "complete_hours": 744
+    },
+    {
+      "month_local": "2024-06",
+      "hours": 720,
+      "reported_hours": 720,
+      "complete_hours": 720
+    },
+    {
+      "month_local": "2024-07",
+      "hours": 744,
+      "reported_hours": 744,
+      "complete_hours": 744
+    },
+    {
+      "month_local": "2024-08",
+      "hours": 744,
+      "reported_hours": 744,
+      "complete_hours": 744
+    },
+    {
+      "month_local": "2024-09",
+      "hours": 720,
+      "reported_hours": 720,
+      "complete_hours": 720
+    },
+    {
+      "month_local": "2024-10",
+      "hours": 744,
+      "reported_hours": 744,
+      "complete_hours": 743
+    },
+    {
+      "month_local": "2024-11",
+      "hours": 721,
+      "reported_hours": 721,
+      "complete_hours": 649
+    },
+    {
+      "month_local": "2024-12",
+      "hours": 744,
+      "reported_hours": 738,
+      "complete_hours": 723
+    }
+  ],
+  "joins": [
+    {
+      "month": "2024-01",
+      "demand_rows": 194928,
+      "hours": 744,
+      "reported_weather_hours": 744,
+      "complete_weather_hours": 744,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-01.parquet"
+    },
+    {
+      "month": "2024-02",
+      "demand_rows": 182352,
+      "hours": 696,
+      "reported_weather_hours": 696,
+      "complete_weather_hours": 695,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-02.parquet"
+    },
+    {
+      "month": "2024-03",
+      "demand_rows": 194666,
+      "hours": 743,
+      "reported_weather_hours": 743,
+      "complete_weather_hours": 743,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-03.parquet"
+    },
+    {
+      "month": "2024-04",
+      "demand_rows": 188640,
+      "hours": 720,
+      "reported_weather_hours": 720,
+      "complete_weather_hours": 704,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-04.parquet"
+    },
+    {
+      "month": "2024-05",
+      "demand_rows": 194928,
+      "hours": 744,
+      "reported_weather_hours": 744,
+      "complete_weather_hours": 744,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-05.parquet"
+    },
+    {
+      "month": "2024-06",
+      "demand_rows": 188640,
+      "hours": 720,
+      "reported_weather_hours": 720,
+      "complete_weather_hours": 720,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-06.parquet"
+    },
+    {
+      "month": "2024-07",
+      "demand_rows": 194928,
+      "hours": 744,
+      "reported_weather_hours": 744,
+      "complete_weather_hours": 744,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-07.parquet"
+    },
+    {
+      "month": "2024-08",
+      "demand_rows": 194928,
+      "hours": 744,
+      "reported_weather_hours": 744,
+      "complete_weather_hours": 744,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-08.parquet"
+    },
+    {
+      "month": "2024-09",
+      "demand_rows": 188640,
+      "hours": 720,
+      "reported_weather_hours": 720,
+      "complete_weather_hours": 720,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-09.parquet"
+    },
+    {
+      "month": "2024-10",
+      "demand_rows": 194928,
+      "hours": 744,
+      "reported_weather_hours": 744,
+      "complete_weather_hours": 743,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-10.parquet"
+    },
+    {
+      "month": "2024-11",
+      "demand_rows": 188378,
+      "hours": 719,
+      "reported_weather_hours": 719,
+      "complete_weather_hours": 647,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-11.parquet"
+    },
+    {
+      "month": "2024-12",
+      "demand_rows": 194928,
+      "hours": 744,
+      "reported_weather_hours": 738,
+      "complete_weather_hours": 723,
+      "status": "saved; review missing weather before modeling",
+      "output": "demand_weather_LGA_2024-12.parquet"
+    }
+  ],
+  "format": "LCDv2 SI/metric station-year CSV",
+  "policies": [
+    "FM-15 reports only, latest per UTC hour",
+    "UTC recovered from explicit METAR day/hour/minute; adjacent month selection checked against local label",
+    "Temperature Celsius, precipitation mm; only plain numeric values retained",
+    "Trace precipitation encoded 0 with a separate trace flag; missing remains missing",
+    "Preceding-60-minute precipitation proxy, not exact calendar-hour total",
+    "Single station, retrospective observed-weather features; no interpolation"
+  ],
+  "validation_passed": true
+}

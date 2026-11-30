@@ -1,0 +1,47 @@
+{
+  "training_year": 2024,
+  "training_months": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+  ],
+  "test_year": 2025,
+  "train_rows": 2271802,
+  "test_rows": 592382,
+  "overall_mae": {
+    "calendar_zone": 15.291057426115609,
+    "additive_weather": 15.576322403252359,
+    "rainfall_multiplier": 15.110326924580807
+  },
+  "monthly_mae": {
+    "January": {
+      "calendar_zone": 16.754183982592128,
+      "additive_weather": 17.20030495659219,
+      "rainfall_multiplier": 16.691720700308256
+    },
+    "April": {
+      "calendar_zone": 12.241667530469263,
+      "additive_weather": 12.302344578736701,
+      "rainfall_multiplier": 12.18814846695715
+    },
+    "July": {
+      "calendar_zone": 16.455082180169647,
+      "additive_weather": 16.837750496509422,
+      "rainfall_multiplier": 16.21904757508045
+    },
+    "October": {
+      "calendar_zone": 18.81385636261402,
+      "additive_weather": 18.72805080756942,
+      "rainfall_multiplier": 16.79485233691728
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "month": "2024-06",
+  "source": "/Users/andrewnguyen/Documents/DS_3001_ML/CS-3001-Final-Project/data/raw/fhvhv_tripdata_2024-06.parquet",
+  "source_sha256": "4772ee1ab01e639a5db74169b49049f74f0f46a0c925fd3b67f9f068221f6373",
+  "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-06.parquet",
+  "output": "/Users/andrewnguyen/Documents/DS_3001_ML/CS-3001-Final-Project/data/processed/clean_trips_2024-06.parquet",
+  "raw_rows": 20123226,
+  "excluded_company": 0,
+  "excluded_timestamp": 0,
+  "excluded_zone": 859,
+  "retained_rows": 20122367,
+  "input_bytes": 484417715,
+  "output_bytes": 76408232,
+  "saved_file_checks_passed": true,
+  "timestamp_policy": "Preserved source wall-clock values; no UTC conversion. DST not resolved.",
+  "zone_policy": "Official lookup, five NYC boroughs only; excludes Newark Airport and unknown zones.",
+  "duplicate_policy": "No deduplication: these three columns cannot uniquely identify trips.",
+  "duckdb_version": "2.0.0"
+}

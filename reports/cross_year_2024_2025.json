@@ -1,0 +1,39 @@
+{
+  "train_year": 2024,
+  "test_year": 2025,
+  "months": {
+    "01": {
+      "train_rows": 194928,
+      "test_rows": 194928,
+      "zone_mean_mae": 45.0802783867702,
+      "calendar_zone_mae": 17.77414737749323,
+      "calendar_zone_rmse": 38.9621453255048
+    },
+    "04": {
+      "train_rows": 188640,
+      "test_rows": 188640,
+      "zone_mean_mae": 42.96132951653944,
+      "calendar_zone_mae": 13.376196193808314,
+      "calendar_zone_rmse": 24.535209948855435
+    },
+    "07": {
+      "train_rows": 194928,
+      "test_rows": 194928,
+      "zone_mean_mae": 40.12921941015552,
+      "calendar_zone_mae": 15.471981962570796,
+      "calendar_zone_rmse": 30.51043635900806
+    },
+    "10": {
+      "train_rows": 194928,
+      "test_rows": 194928,
+      "zone_mean_mae": 45.58058824752718,
+      "calendar_zone_mae": 14.984189033899696,
+      "calendar_zone_rmse": 29.551959571769846
+    }
+  },
+  "train_rows": 773424,
+  "test_rows": 773424,
+  "zone_mean_mae": 43.44172807214816,
+  "calendar_zone_mae": 15.418095572415648,
+  "calendar_zone_rmse": 31.3709984547866
+}

@@ -1,0 +1,54 @@
+{
+  "train_year": 2024,
+  "test_year": 2025,
+  "train_months": [
+    "01",
+    "04",
+    "07",
+    "10"
+  ],
+  "train_rows_before_weather_filter": 773424,
+  "station": "LaGuardia",
+  "train_rows": 768970,
+  "train_rows_excluded_missing_weather": 4454,
+  "test_rows_excluded_missing_weather": 181042,
+  "by_month": {
+    "January": {
+      "rows": 194928,
+      "calendar_mae": 17.13213224880828,
+      "weather_mae": 17.195344917130658,
+      "available_rows": 194928,
+      "hours": 744,
+      "available_hours": 744
+    },
+    "April": {
+      "rows": 188640,
+      "calendar_mae": 12.854931840393665,
+      "weather_mae": 12.86225599566936,
+      "available_rows": 188640,
+      "hours": 720,
+      "available_hours": 720
+    },
+    "July": {
+      "rows": 188902,
+      "calendar_mae": 16.80893084403535,
+      "weather_mae": 17.1590433775889,
+      "available_rows": 194928,
+      "hours": 721,
+      "available_hours": 744
+    },
+    "October": {
+      "rows": 19912,
+      "calendar_mae": 20.089308847085068,
+      "weather_mae": 19.868263729469646,
+      "available_rows": 194928,
+      "hours": 76,
+      "available_hours": 744
+    }
+  },
+  "overall": {
+    "rows": 592382,
+    "calendar_mae": 15.766423674977775,
+    "weather_mae": 15.89377233697852
+  }
+}

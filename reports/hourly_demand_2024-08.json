@@ -1,0 +1,29 @@
+{
+  "month": "2024-08",
+  "source": "data/processed/clean_trips_2024-08.parquet",
+  "source_sha256": "fbca00d668ed59a8f9cc37fedb3c3d72c6032e838b5900e61c4ce6901831dc6d",
+  "raw_source_sha256": "99fd2913d2c8935e4c1d166f229290a90971b6564c490a8ba2a257de9e08fae2",
+  "raw_source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-08.parquet",
+  "output": "data/processed/hourly_demand_2024-08.parquet",
+  "zones": 262,
+  "hours": 744,
+  "rows": 194928,
+  "total_pickups": 19127602,
+  "uber_pickups": 14106883,
+  "lyft_pickups": 5020719,
+  "zero_pickup_zone_hours": 7280,
+  "zero_filled_zone_hours": 7280,
+  "citywide_missing_hours": 0,
+  "output_bytes": 658886,
+  "validation_passed": true,
+  "time_policy": "Source wall-clock values assumed America/New_York; ambiguous and nonexistent local hours excluded.",
+  "excluded_dst_local_hours": [],
+  "excluded_dst_pickups": 0,
+  "zero_policy": "Unobserved zone-hours filled with zero assuming complete reporting; citywide hourly coverage checked, provider/zone completeness not guaranteed.",
+  "target": "Recorded Uber + Lyft pickups, not requests.",
+  "versions": {
+    "duckdb": "2.0.0",
+    "pandas": "3.1.0",
+    "pyarrow": "26.0.0"
+  }
+}

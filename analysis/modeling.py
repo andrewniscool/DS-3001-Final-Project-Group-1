@@ -7,7 +7,6 @@ Validation: leave-one-month-out (train on other months, test on the held-out mon
 import time
 import numpy as np
 import pandas as pd
-import lightgbm as lgb
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import PoissonRegressor
 from sklearn.model_selection import GroupKFold
@@ -97,6 +96,8 @@ MAX_ROUNDS = 1000
 
 
 def lgb_fit(train, feats, zones, params, rounds=None, val=None, max_rounds=None):
+    import lightgbm as lgb
+
     max_rounds = max_rounds or MAX_ROUNDS
     p = dict(objective="poisson", verbose=-1, seed=SEED, cat_smooth=20, num_threads=0, feature_pre_filter=False)
     p.update(params)
@@ -280,31 +281,35 @@ def _wx_design(df, variant, mu_sd):
     return np.column_stack(cols)
 
 
-def add_adjusted(full, res, variants, train_filter=None):
-    """Low-variance weather test: pred = baseline(zone x hour x weekday) x exp(weather adjustment).
+def weather_adjustments(train, test, baseline, variants):
+    """Fit multiplicative Poisson weather adjustments on a fixed training split."""
+    key = ["zone_id", "hour", "day_of_week"]
+    g = train.groupby(key)[Y]
+    s, n = g.transform("sum"), g.transform("count")
+    zone_mean = train.groupby("zone_id")[Y].transform("mean")
+    loo = np.where(n > 1, (s - train[Y]) / (n - 1).clip(lower=1), zone_mean)
+    base = np.clip(loo, 0.1, None)
+    mu_sd = (train.temperature_c.mean(), train.temperature_c.std())
+    predictions = {}
+    for v in variants:
+        model = make_pipeline(StandardScaler(), PoissonRegressor(alpha=1e-6, max_iter=300))
+        model.fit(_wx_design(train, v, mu_sd), train[Y].values / base, poissonregressor__sample_weight=base)
+        predictions[v] = baseline * model.predict(_wx_design(test, v, mu_sd))
+    return predictions
 
-    The adjustment is a small Poisson regression on the ratio y / baseline (equivalent to a log-offset
-    model). Training rows use a leave-one-out baseline so a row's own value never leaks into its
-    baseline. Fitted separately for each held-out month (trained only on the other months)."""
+
+def add_adjusted(full, res, variants, train_filter=None):
+    """Fit each held-out month on the other months."""
     for v in variants:
         res["pred_adj_" + v] = np.nan
     for m in res.month.unique():
         train = full[full.month != m]
         if train_filter is not None:
             train = train[train_filter(train)]
-        key = ["zone_id", "hour", "day_of_week"]
-        g = train.groupby(key)[Y]
-        s, n = g.transform("sum"), g.transform("count")
-        zone_mean = train.groupby("zone_id")[Y].transform("mean")
-        loo = np.where(n > 1, (s - train[Y]) / (n - 1).clip(lower=1), zone_mean)
-        base = np.clip(loo, 0.1, None)
-        mu_sd = (train.temperature_c.mean(), train.temperature_c.std())
         idx = res.month == m
-        for v in variants:
-            model = make_pipeline(StandardScaler(), PoissonRegressor(alpha=1e-6, max_iter=300))
-            model.fit(_wx_design(train, v, mu_sd), train[Y].values / base, poissonregressor__sample_weight=base)
-            mult = model.predict(_wx_design(res[idx], v, mu_sd))
-            res.loc[idx, "pred_adj_" + v] = res.loc[idx, "pred_zhd"].values * mult
+        predictions = weather_adjustments(train, res[idx], res.loc[idx, "pred_zhd"].values, variants)
+        for v, values in predictions.items():
+            res.loc[idx, "pred_adj_" + v] = values
     return res
 
 

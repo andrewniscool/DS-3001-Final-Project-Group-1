@@ -108,3 +108,15 @@ shapefile once (needs internet) and caches `data/reference/taxi_zones.geojson`.
 on an inner training month, and 95% intervals come from a day-block bootstrap. The **primary** comparison uses hours with complete
 weather (January, April, July held out) because October precipitation is mostly blank and is never filled with zeros; a **secondary**
 temperature-only comparison covers all four months. Sensitivity checks: October blanks treated as dry, and JFK instead of LaGuardia weather.
+
+## Cross-year holdout
+
+The root notebook also compares calendar averages with rainfall-only,
+temperature-only, and combined weather multipliers. It trains on either four
+sampled months or all twelve months of 2024 and evaluates every variant on the
+same weather-complete rows in January, April, July, and October 2025.
+
+Run `python -m analysis.cross_year` to reproduce this section independently.
+See [context.md](context.md) for the presentation handoff. The output files are
+[metrics](results/cross_year_weather_variants.json) and the
+[comparison chart](reports/figures/cross_year_weather_variants.png).
