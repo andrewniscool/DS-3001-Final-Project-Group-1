@@ -1,19 +1,5 @@
 # Project data
 
-Place the data needed to reproduce the project analysis in this directory when
-file size, licensing, and privacy requirements allow it.
-
-For any data that cannot be committed, document:
-
-- the original provider and source URL;
-- the date and method of access;
-- the exact files or records used; and
-- the steps needed to recreate the analytic data.
-
-Do not commit private, restricted, or confidential data.
-
-
-
 ## Included analytic data
 
 All paths below are relative to the repository root. Processed files are
@@ -27,14 +13,13 @@ versioned so `notebook.ipynb` can run without downloading the large trip inputs.
 | `data/processed/demand_weather_2025-{01,04,07,10}.parquet` | Demand joined to LGA weather. |
 | `data/processed/weather_hourly_JFK_2025.parquet` | JFK hourly observed weather. |
 | `data/processed/demand_weather_JFK_2025-{01,04,07,10}.parquet` | Demand joined to JFK weather. |
+| `data/processed/demand_weather_LGA_2024-MM.parquet` | All 12 months of demand joined to LaGuardia weather for cross-year training. |
 
 Brace notation above lists separate filenames, not a literal filename.
-Detailed schemas, time assumptions, filtering rules, and limitations are in
-[README.project.md](../README.project.md) and the original preprocessing notebooks.
 The untagged LGA outputs predate the station-tagged weather notebook: a new
 LGA run writes `weather_hourly_LGA_2025.parquet`,
 `demand_weather_LGA_2025-MM.parquet`, and `reports/weather_LGA_2025.json`.
-The primary notebook uses the legacy files shipped with this migration.
+The primary notebook uses the committed, untagged 2025 LaGuardia files.
 
 ## Original providers and exact inputs
 
@@ -55,13 +40,11 @@ NOAA NCEI Local Climatological Data v2, station-year CSVs in SI/metric units:
   saved locally as `data/weather_raw/JFK_airport_weather.csv`.
 - [NOAA format and units](https://www.ncei.noaa.gov/oa/local-climatological-data/v2/doc/lcdv2_DOCUMENTATION.pdf).
 
-The original download dates were not recorded; do not infer them from file
-modification times. These existing files were migrated locally on October 26,
-2026. Source SHA-256 hashes and source URLs are preserved in
+The original download dates were not recorded. Source SHA-256 hashes and URLs
+are preserved in
 `reports/clean_trips_2025-MM.json`, `reports/hourly_demand_2025-MM.json`,
 `reports/weather_2025.json` (LGA), and `reports/weather_JFK_2025.json`.
-Some historical reports contain absolute paths into the old repo; those are
-provenance records, not paths required by the notebooks.
+Any absolute paths in historical reports record the original processing location.
 
 ## Recreate the analytic data
 
@@ -70,23 +53,32 @@ provenance records, not paths required by the notebooks.
    into `data/raw/` with their original filenames. Keep the zone lookup at
    `data/reference/taxi_zone_lookup.csv`.
 3. For each of `2025-01`, `2025-04`, `2025-07`, and `2025-10`, set `MONTH` to
-   that value in `notebooks/02_process_trips.ipynb`; restart/run all cells.
-   Then set the same `MONTH` in `notebooks/03_hourly_demand.ipynb` and
-   restart/run all cells. Notebook 01 is optional January inspection.
+   that value in [the trip cleaning notebook](../notebooks/01_process_trips.ipynb)
+   and run all cells. Then set the same `MONTH` in [the hourly aggregation
+   notebook](../notebooks/02_hourly_demand.ipynb) and run all cells.
 4. Place the NOAA CSVs at the exact paths above. Set `STATION = "LGA"` or
-   `"JFK"` in `notebooks/05_weather.ipynb` and restart/run all cells for each
+   `"JFK"` in [the weather join notebook](../notebooks/03_weather.ipynb) and run all cells for each
    station. New LGA outputs carry the explicit `LGA` tag noted above; the
    committed legacy LGA files remain available to the primary notebook.
-5. Restart/run `notebook.ipynb` to reproduce the descriptive figures and model
-   results using the committed demand and weather data. Notebook 04 also
-   reproduces the demand plots.
+5. Run [the main notebook](../notebook.ipynb) to reproduce the descriptive
+   figures and model results.
 
-The class template requires access instructions when data cannot be included.
-Raw TLC files are not present locally and must be downloaded to rebuild from
-trips. The April/July/October cleaned trip intermediates and both raw weather
-CSVs were copied locally from the old repo; they remain ignored by Git and
-will not be present in a fresh clone. January's cleaned intermediate must also
-be rebuilt. The `.venv` directory is not migrated.
+Raw trip files, raw weather CSVs, and trip-level intermediates are needed only
+for a rebuild and are excluded from Git.
+
+## Preparation and quality checks
+
+Trip cleaning keeps Uber (`HV0003`) and Lyft (`HV0005`) records with a pickup
+timestamp in the requested month and a valid pickup zone in the five boroughs.
+The pipeline retains repeated combinations of carrier, time, and zone because
+those fields do not uniquely identify a trip. Hourly aggregation checks unique
+zone-hour keys, citywide hour coverage, nonnegative counts, and agreement with
+retained pickup totals.
+
+The weather join selects routine airport reports by UTC hour and joins them to
+all zones for the corresponding hour. The weather notebook checks unique
+weather keys, unchanged demand row counts and pickup totals, and the saved
+Parquet files. The monthly reports record missing measurements and source hashes.
 
 ## Interpretation and limitations
 
@@ -118,5 +110,5 @@ above, place them in `data/raw/`, and run `python scripts/prepare_demand.py
 wall-clock hours and ambiguous fall-back hours, accounting for excluded
 pickups in each monthly report. Download the
 [2024 LaGuardia LCDv2 CSV](https://www.ncei.noaa.gov/oa/local-climatological-data/v2/access/2024/LCD_USW00014732_2024.csv)
-into `data/weather_raw/` and run `notebooks/05_weather.ipynb` with
+into `data/weather_raw/` and run `notebooks/03_weather.ipynb` with
 `YEAR = 2024` and `STATION = "LGA"`.

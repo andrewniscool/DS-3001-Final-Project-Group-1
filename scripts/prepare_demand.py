@@ -30,8 +30,8 @@ def main():
         parser.error("Use YYYY-MM")
 
     os.chdir(ROOT)
-    run_notebook("02_process_trips.ipynb", args.month)
-    run_notebook("03_hourly_demand.ipynb", args.month)
+    run_notebook("01_process_trips.ipynb", args.month)
+    run_notebook("02_hourly_demand.ipynb", args.month)
 
 
 if __name__ == "__main__":
